@@ -8,7 +8,7 @@ const ControlPanel = () => {
     // auth store
     const isLoggedIn = useAuthStore((state) => state.isLoggedIn)
     const user = useAuthStore((state) => state.user)
-    // const isAuthorized = useAuthStore((state) => state.user?.isAuthorized)
+    const isAuthorized = useAuthStore((state) => state.user?.isAuthorized)
     const logout = useAuthStore((state) => state.logout)
 
     const [showPanel, setShowPanel] = useState(true)
@@ -83,7 +83,7 @@ const ControlPanel = () => {
             <div className={styles.sectionLabel}>Controls</div>
 
             <div className={styles.body}>
-                {/* {isAuthorized ? (
+                {isAuthorized ? (
                     <ControlPanelControls />
                 ) : (
                     <p className={styles.notice}>
@@ -91,8 +91,8 @@ const ControlPanel = () => {
                             ? "This account doesn't have moderator access to this channel."
                             : "Sign in with Twitch to access canvas controls."}
                     </p>
-                )} */}
-                <ControlPanelControls />
+                )}
+                {/* <ControlPanelControls /> */}
             </div>
 
             <button className={styles.toggle} onClick={() => setShowPanel(!showPanel)}>
