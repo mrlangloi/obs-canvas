@@ -8,7 +8,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
 
-
     /*
         the first parameter `mode` is the mode that Vite is running
         in (e.g. 'development', 'production', 'test')
@@ -29,6 +28,12 @@ export default defineConfig(({ mode }) => {
         server: {
             port: Number(env.VITE_FRONTEND_PORT) || 3600,
             strictPort: true,
+            proxy: {
+                // proxy API requests to the backend server
+                '/api': env.VITE_BACKEND_URL,
+                '/oauth2': env.VITE_BACKEND_URL,
+                '/login': env.VITE_BACKEND_URL,
+            },
         },
     }
 })

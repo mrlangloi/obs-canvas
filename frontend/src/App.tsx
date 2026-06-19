@@ -14,10 +14,8 @@ function App() {
     useEffect(() => {
         const fetchUser = async () => {
             try {
-                const backendURL = import.meta.env.VITE_BACKEND_URL
-
                 // get user info from backend using the JSESSIONID cookie
-                const response = await axios.get(`${backendURL}/api/user`, {
+                const response = await axios.get(`/api/user`, {
                     // essential line to send the JSESSIONID cookie
                     // it tells the browser to include any cookies to the request (aka JSESSIONID)
                     withCredentials: true 
