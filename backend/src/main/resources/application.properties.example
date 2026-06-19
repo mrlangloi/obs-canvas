@@ -26,4 +26,8 @@ spring.security.oauth2.client.provider.twitch.jwk-set-uri=https://id.twitch.tv/o
 
 # enable debug logging for Spring Security to troubleshoot authentication issues
 # logging.level.org.springframework.security=DEBUG
+logging.level.org.springframework.security.oauth2=TRACE
 spring.output.ansi.enabled=ALWAYS
+
+server.servlet.session.cookie.same-site=lax
+server.servlet.session.cookie.secure=true
