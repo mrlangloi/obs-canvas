@@ -34,6 +34,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable()) // disabled for easier local development with React
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/user").permitAll() // allows checking login status
+                        .requestMatchers("/oauth2/**", "/login/**").permitAll() // allows the OAuth2 login flow
                         .anyRequest().authenticated())
                 .oauth2Login(oauth2 -> oauth2
                         .userInfoEndpoint(userInfo -> userInfo.userService(twitchOAuth2UserService))
